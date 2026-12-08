@@ -111,7 +111,8 @@ def audit():
 def logout():
     session.clear()
     return redirect(url_for("login"))
-
+    
+@app.route("/health-check")
 @app.route("/healthz")
 def healthz():
     return {"status": "ok", "host": HOST, "target": TARGET}
